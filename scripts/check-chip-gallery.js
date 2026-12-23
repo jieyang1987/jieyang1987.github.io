@@ -62,10 +62,10 @@ async function main() {
     const rendered = cards(markup);
     check(rendered.length === data.chips.length, lang+': all chips remain visible');
     check(!/<details\b[^>]*\bopen(?:\s|=|>)/.test(markup), lang+': no initially open disclosures');
-    data.chips.forEach((chip, index) => {
-      const card = rendered[index];
+    data.chips.forEach(chip => {
+      const card = rendered.find(s=>s.includes('<h3>'+escape(chip.title[lang])+'</h3>')) || '';
       const features = chip.features[lang] || [];
-      check(card.includes('<h2>'+escape(chip.title[lang])+'</h2>'), lang+': chip title retained');
+      check(card.includes('<h3>'+escape(chip.title[lang])+'</h3>'), lang+': chip title retained');
       check(card.includes('data-image='), lang+': enlarge-image control retained');
       const details = card.match(/<details class="en-chip-details">([\s\S]*?)<\/details>/)?.[1];
       if (lang === 'zh' && features.length) {
@@ -78,17 +78,31 @@ async function main() {
         check(!details, lang+': no unwanted disclosure');
         for (const feature of features) check(card.includes('<li>'+feature+'</li>'), 'English parameter remains directly available');
       }
-      for (const paper of chip.papers || []) check(card.includes('href="'+escape(paper.url)+'"'), lang+': paper URL retained');
+      const labelYear = chip.designYear || (chip.papers.length ? Math.min(...chip.papers.map(p=>p.year)) : 0);
+      check(card.includes('<div class="chip-year-label">'+(labelYear ? '<time datetime="'+labelYear+'">'+labelYear+'</time>' : '')+'</div>') && card.indexOf('chip-year-label') < card.indexOf('data-image='), 'Year label precedes image');
+      for (const paper of chip.papers || []) {
+        check(Number.isInteger(paper.year) && card.includes('href="'+escape(paper.url)+'">'+escape(paper[lang])), lang+': paper link retains title without duplicate year');
+      }
     });
     for (const button of state.buttons) {
       button.click();
       const category = button.dataset.category;
       const expected = data.chips.filter(chip => category === 'all' || (Array.isArray(chip.category) ? chip.category.includes(category) : chip.category === category));
       check(cards(state.nodes['chip-grid'].innerHTML).length === expected.length, lang+': category filter still works: '+category);
+      const years = cards(state.nodes['chip-grid'].innerHTML).map(html => {
+        const chip = expected.find(c => html.includes('<h3>'+escape(c.title[lang])+'</h3>'));
+        return chip.designYear || (chip.papers.length ? Math.min(...chip.papers.map(p => p.year)) : 0);
+      });
+      check(years.every((year,i) => !i || years[i-1] >= year), 'Cards descend by year: '+lang+' '+category);
+      check(!state.nodes['chip-grid'].innerHTML.includes('<section'), 'No year dividers between chip cards');
       check(button.attributes['aria-pressed'] === 'true', lang+': active category is announced');
       check(!/<details\b[^>]*\bopen(?:\s|=|>)/.test(state.nodes['chip-grid'].innerHTML), 'Filtered cards start collapsed');
     }
   }
+  const designed = structuredClone(data);
+  designed.chips = [{...designed.chips[0], designYear: 2022}];
+  const designHtml = (await render('zh', designed)).nodes['chip-grid'].innerHTML;
+  check(designHtml.includes('datetime="2022"') && !designHtml.includes('datetime="2026"'), 'Known design year labels the card');
   const noFeatures = structuredClone(data);
   noFeatures.chips = [{...noFeatures.chips[0], features: {zh: [], en: []}}];
   check(!(await render('zh', noFeatures)).nodes['chip-grid'].innerHTML.includes('<details'), 'No empty disclosure for chips without parameters');

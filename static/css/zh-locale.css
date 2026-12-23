@@ -134,7 +134,7 @@ html[lang="zh-CN"] {
 .zh-unified .home-activity-link { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; align-items: baseline; padding: 12px 0; text-decoration: none; }
 .zh-unified .home-activity-link time { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zh-unified .home-activity-title { min-width: 0; font-size: 16px; line-height: 1.75; color: var(--ink); }
-.zh-unified .home-activity-link:hover .home-activity-title { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.zh-unified a.home-activity-link:hover .home-activity-title { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .zh-unified .home-media-status { margin: 0; font-size: 14px; color: var(--muted); grid-column: 1 / -1; }
 .zh-unified .home-talks a:focus-visible, .zh-unified .home-recent-activities a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 .zh-unified .join-section > div { min-width: 0; }

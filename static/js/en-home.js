@@ -492,11 +492,11 @@
       if (!Array.isArray(coverage.items)) throw new Error('Invalid activity data');
       const items = selectRecentActivities(coverage.items, 4);
       list.innerHTML = items.map(item => {
-        const candidate = safeHref(item.url);
-        const url = /^https?:/i.test(candidate) ? candidate : safeHref('coverage.html');
-        const external = new URL(url).origin !== location.origin;
-        return '<li class="home-activity-item"><a class="home-activity-link" href="' + escapeHTML(url) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' +
-          '<time datetime="' + item.iso + '">' + item.dateLabel + '</time><span class="home-activity-title">' + escapeHTML(plainText(item.title)) + '</span></a></li>';
+        const url = safeHref(item.url);
+        const label = `<time datetime="${item.iso}">${item.dateLabel}</time><span class="home-activity-title">${escapeHTML(plainText(item.title))}</span>`;
+        if (!/^https?:/i.test(url)) return `<li class="home-activity-item"><span class="home-activity-link">${label}</span></li>`;
+        const attrs = new URL(url).origin !== location.origin ? ' target="_blank" rel="noopener"' : '';
+        return `<li class="home-activity-item"><a class="home-activity-link" href="${escapeHTML(url)}"${attrs}>${label}</a></li>`;
       }).join('');
       status.hidden = items.length > 0;
       status.textContent = items.length ? '' : '暂无活动记事。';

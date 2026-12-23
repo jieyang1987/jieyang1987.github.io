@@ -209,19 +209,23 @@
 
   async function chips() {
     const data = await json('data/chips.json');
-    content.innerHTML = `<div class="en-filter-group" role="group" aria-label="${t('Filter chips by category','按芯片类别筛选')}">${data.filters.map(f=>`<button type="button" class="en-filter-button" data-category="${esc(f.id)}" aria-pressed="${f.id==='all'}">${esc(f[lang])}</button>`).join('')}</div><p class="en-results-status" id="chip-count" role="status"></p><div class="en-chip-grid" id="chip-grid"></div>`;
+    content.innerHTML = `<div class="en-filter-group" role="group" aria-label="${t('Filter chips by category','按芯片类别筛选')}">${data.filters.map(f=>`<button type="button" class="en-filter-button" data-category="${esc(f.id)}" aria-pressed="${f.id==='all'}">${esc(f[lang])}</button>`).join('')}</div><p class="en-results-status" id="chip-count" role="status"></p><div id="chip-grid" class="en-chip-grid"></div>`;
+    const sortYear = c => c.designYear || (c.papers?.length ? Math.min(...c.papers.map(p => p.year)) : 0);
+    function card(c) {
+      const year = sortYear(c);
+      const features = c.features?.[lang] || [];
+      const featureList = features.length ? `<ul>${features.map(f=>`<li>${rich(f)}</li>`).join('')}</ul>` : '';
+      // Keep the Chinese gallery compact without discarding technical details.
+      const specifications = lang === 'zh' && featureList
+        ? `<details class="en-chip-details"><summary aria-label="${esc(c.title[lang])}：芯片特点">芯片特点</summary>${featureList}</details>`
+        : featureList;
+      return `<article class="en-chip-card en-surface"><div class="chip-year-label">${year ? `<time datetime="${year}">${year}</time>` : ''}</div>${imageButton(chipImage(c.image), c.title[lang])}<h3>${esc(c.title[lang])}</h3>${c.designPeriod ? `<p class="chip-period">${t('Design period: ','设计阶段：')}${esc(c.designPeriod[lang])}</p>` : ''}${specifications}${c.papers?.length ? `<div class="en-chip-papers">${c.papers.map(p=>external(p.url,`${esc(p[lang])} ↗`)).join('')}</div>` : ''}</article>`;
+    }
     function draw(category) {
       const items = data.chips.filter(c => category === 'all' || (Array.isArray(c.category)?c.category.includes(category):c.category===category));
       document.getElementById('chip-count').textContent = t(`${items.length} of ${data.chips.length} chip designs`,`显示 ${items.length} / ${data.chips.length} 项芯片设计`);
-      document.getElementById('chip-grid').innerHTML = items.map(c=>{
-        const features = c.features?.[lang] || [];
-        const featureList = features.length ? `<ul>${features.map(f=>`<li>${rich(f)}</li>`).join('')}</ul>` : '';
-        // Keep the Chinese gallery compact without discarding technical details.
-        const specifications = lang === 'zh' && featureList
-          ? `<details class="en-chip-details"><summary aria-label="${esc(c.title[lang])}：芯片特点">芯片特点</summary>${featureList}</details>`
-          : featureList;
-        return `<article class="en-chip-card en-surface">${imageButton(chipImage(c.image), c.title[lang])}<h2>${esc(c.title[lang])}</h2>${specifications}<div class="en-chip-papers">${(c.papers||[]).map(p=>external(p.url,esc(p[lang])+' ↗')).join('')}</div></article>`;
-      }).join('');
+      items.sort((a, b) => sortYear(b) - sortYear(a));
+      document.getElementById('chip-grid').innerHTML = items.map(card).join('');
     }
     content.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{
       content.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
@@ -325,7 +329,20 @@
     }).sort((a,b)=>b.iso.localeCompare(a.iso));
     const years=[...new Set(items.map(i=>i.year))];
     content.innerHTML='<div id="activity-results"></div>';
-    document.getElementById('activity-results').innerHTML=items.length?years.map(y=>`<section><h2 class="en-activity-year">${y}</h2><ul class="en-activity-list en-surface">${items.filter(i=>i.year===y).map(i=>`<li class="en-activity" data-image-count="${i.images?.length||0}"><time datetime="${i.iso}">${i.dateText}</time><div class="en-activity-copy"><h3>${i.url?external(i.url,esc(lang==='en'?i.titleEn:i.title)):esc(lang==='en'?i.titleEn:i.title)}</h3>${i.images?.length?`<div class="en-event-images">${i.images.map(im=>imageButton(im.src,lang==='en'?i.titleEn:im.caption||i.title)).join('')}</div>`:''}</div></li>`).join('')}</ul></section>`).join(''):`<p class="en-notice">${t('No activity records are available yet.','暂无活动记录。')}</p>`;
+    function activityRow(item) {
+      const title = esc(lang === 'en' ? item.titleEn : item.title);
+      let media = '';
+      if (item.images?.length) {
+        const photos = item.images.map(im => imageButton(im.src, lang === 'en' ? item.titleEn : im.caption || item.title));
+        media = `<div class="en-event-images">${photos.join('')}</div>`;
+      } else if (item.photoPending) {
+        media = `<div class="en-event-images"><span class="activity-photo-pending">${t('Photo pending', '照片待补')}</span></div>`;
+      }
+      return `<li class="en-activity" data-image-count="${item.images?.length || 0}"><time datetime="${item.iso}">${item.dateText}</time><div class="en-activity-copy"><h3>${item.url ? external(item.url, title) : title}</h3>${media}</div></li>`;
+    }
+    document.getElementById('activity-results').innerHTML = items.length
+      ? years.map(y => `<section><h2 class="en-activity-year">${y}</h2><ul class="en-activity-list en-surface">${items.filter(i => i.year === y).map(activityRow).join('')}</ul></section>`).join('')
+      : `<p class="en-notice">${t('No activity records are available yet.', '暂无活动记录。')}</p>`;
     // Move a single existing image beside the date/title only on narrow screens.
     const narrow=window.matchMedia('(max-width: 760px)');
     function syncActivityImages() {

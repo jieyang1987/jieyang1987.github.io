@@ -5,6 +5,47 @@
   },
   "items": [
     {
+      "date": "2026.12.10",
+      "title": "南京大学线上报告：《脑机接口——脑信号读出与解码》",
+      "titleEn": "Online talk at Nanjing University: Brain Activity Recording and Decoding with Brain–Computer Interfaces",
+      "url": "",
+      "id": "activity-2026-12-10-nju-suzhou"
+    },
+    {
+      "date": "2026.11.26",
+      "title": "“脑科学与类脑研究”国家科技重大专项项目启动会",
+      "titleEn": "Project Kickoff Meeting for the National Science and Technology Major Project on Brain Science and Brain-Inspired Research",
+      "url": "https://mp.weixin.qq.com/s/_ukNty2rTLAy7uHALXq8mg",
+      "images": [
+        {
+          "src": "images/coverage/brain-project-kickoff-2026-group.webp",
+          "caption": "“脑科学与类脑研究”国家科技重大专项项目启动会合影"
+        },
+        {
+          "src": "images/coverage/brain-project-kickoff-2026-venue.webp",
+          "caption": "“脑科学与类脑研究”国家科技重大专项项目启动会暨专题技术研讨会会场"
+        }
+      ],
+      "id": "activity-2026-11-26-brain-project-kickoff"
+    },
+    {
+      "date": "2026.11.23",
+      "title": "“片上脑机接口与再生医学”交叉前沿学术论坛",
+      "titleEn": "Interdisciplinary Frontiers Forum on On-Chip Brain–Computer Interfaces and Regenerative Medicine",
+      "url": "https://news.ntu.edu.cn/_t1019/2026/1127/c8092a303566/page.psp",
+      "images": [
+        {
+          "src": "images/coverage/nantong-bci-2026-talk-1.webp",
+          "caption": "杨杰在“片上脑机接口与再生医学”交叉前沿学术论坛作报告"
+        },
+        {
+          "src": "images/coverage/nantong-bci-2026-talk-2.webp",
+          "caption": "“片上脑机接口与再生医学”交叉前沿学术论坛：杨杰在讲台上介绍语言解码脑机接口技术进展"
+        }
+      ],
+      "id": "activity-2026-11-23-nantong-bci"
+    },
+    {
       "date": "2026.11.13",
       "title": "第五届南渡江智慧医疗与康复产业高峰论坛：《脑机接口语言神经假肢技术》",
       "url": "https://www.eet-china.com/mp/a539217.html",

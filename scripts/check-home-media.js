@@ -111,7 +111,7 @@ async function main() {
   check(state.requests.length===2, 'A refresh reads updated activity data');
   check(feed.innerHTML.indexOf('新增活动（测试数据）')<feed.innerHTML.indexOf(escape(plain(selected[0].title))), 'A newly added event automatically becomes the first homepage item');
   check((feed.innerHTML.match(/<li class="home-activity-item">/g)||[]).length===4, 'A new event replaces the oldest visible item');
-  check(feed.innerHTML.includes('href="https://local.test/coverage.html"'), 'Events without an external URL link to the activity page');
+  check(!feed.innerHTML.split('</li>')[0].includes('<a '), 'An event without a URL is plain text on the homepage');
 
   state.coverage={items:[{date:'2026.9.1',title:'Safe <script>alert(1)</script> event',url:'javascript:alert(1)',images:[{src:'javascript:alert(2)'}]}]};
   await api.renderRecentActivities();

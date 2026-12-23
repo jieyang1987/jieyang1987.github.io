@@ -29,7 +29,8 @@
         {
           "zh": "ISSCC: Sparsity-Aware Neural Interface with CIM-Based Predictive Focused Sampling for Hotspot Spike Tracking",
           "en": "ISSCC: Sparsity-Aware Neural Interface with CIM-Based Predictive Focused Sampling for Hotspot Spike Tracking",
-          "url": "https://ieeexplore.ieee.org/abstract/document/11409079/"
+          "url": "https://ieeexplore.ieee.org/abstract/document/11409079/",
+          "year": 2026
         }
       ]
     },
@@ -56,7 +57,8 @@
         {
           "zh": "TBioCAS: A 0.99-to-4.38 μJ/class Event-Driven Hybrid Neural Network Processor for Full-Spectrum Neural Signal Analyses",
           "en": "TBioCAS: A 0.99-to-4.38 μJ/class Event-Driven Hybrid Neural Network Processor for Full-Spectrum Neural Signal Analyses",
-          "url": "https://ieeexplore.ieee.org/abstract/document/10105432/"
+          "url": "https://ieeexplore.ieee.org/abstract/document/10105432/",
+          "year": 2023
         }
       ]
     },
@@ -83,7 +85,8 @@
         {
           "zh": "TCAS-I: SHARP: An Energy-Efficient Spike-Based 3-D Recognition Processor With Hierarchical Hybrid Sparsity Awareness on Point Cloud",
           "en": "TCAS-I: SHARP: An Energy-Efficient Spike-Based 3-D Recognition Processor With Hierarchical Hybrid Sparsity Awareness on Point Cloud",
-          "url": "https://doi.org/10.1109/TCSI.2026.3720571"
+          "url": "https://doi.org/10.1109/TCSI.2026.3720571",
+          "year": 2026
         }
       ]
     },
@@ -110,7 +113,8 @@
         {
           "zh": "TBioCAS: A 510 μW 0.738-mm² 6.2-pJ/SOP Online Learning Multi-Topology SNN Processor With Unified Computation Engine in 40-nm CMOS",
           "en": "TBioCAS: A 510 μW 0.738-mm² 6.2-pJ/SOP Online Learning Multi-Topology SNN Processor With Unified Computation Engine in 40-nm CMOS",
-          "url": "https://ieeexplore.ieee.org/abstract/document/10132492"
+          "url": "https://ieeexplore.ieee.org/abstract/document/10132492",
+          "year": 2023
         }
       ]
     },
@@ -137,7 +141,8 @@
         {
           "zh": "JSSC: An Energy-Efficient Unstructured Sparsity-Aware Deep SNN Accelerator With 3-D Computation Array",
           "en": "JSSC: An Energy-Efficient Unstructured Sparsity-Aware Deep SNN Accelerator With 3-D Computation Array",
-          "url": "https://ieeexplore.ieee.org/abstract/document/10777513"
+          "url": "https://ieeexplore.ieee.org/abstract/document/10777513",
+          "year": 2025
         }
       ]
     },
@@ -164,7 +169,8 @@
         {
           "zh": "TCASAI: A 28nm Spiking Vision Transformer Accelerator with Dual-Path Sparse Compute Core and EMA-free Self-Attention Engine for Embodied Intelligence",
           "en": "TCASAI: A 28nm Spiking Vision Transformer Accelerator with Dual-Path Sparse Compute Core and EMA-free Self-Attention Engine for Embodied Intelligence",
-          "url": "https://ieeexplore.ieee.org/abstract/document/11124571"
+          "url": "https://ieeexplore.ieee.org/abstract/document/11124571",
+          "year": 2025
         }
       ]
     },
@@ -191,7 +197,8 @@
         {
           "zh": "TBioCAS: HybMED: A Hybrid Neural Network Training Processor With Multi-Sparsity Exploitation for Internet of Medical Things",
           "en": "TBioCAS: HybMED: A Hybrid Neural Network Training Processor With Multi-Sparsity Exploitation for Internet of Medical Things",
-          "url": "https://ieeexplore.ieee.org/abstract/document/10504647"
+          "url": "https://ieeexplore.ieee.org/abstract/document/10504647",
+          "year": 2024
         }
       ]
     },
@@ -218,7 +225,8 @@
         {
           "zh": "CICC: A Neuron-Inspired 0.0032mm²–1.38μW/Ch Wireless Implantable Neural Interface with Direct Multiplexing Front-End and Event-Driven Spike Detection and Transmission",
           "en": "CICC: A Neuron-Inspired 0.0032mm²–1.38μW/Ch Wireless Implantable Neural Interface with Direct Multiplexing Front-End and Event-Driven Spike Detection and Transmission",
-          "url": "https://ieeexplore.ieee.org/abstract/document/10529097"
+          "url": "https://ieeexplore.ieee.org/abstract/document/10529097",
+          "year": 2024
         }
       ]
     },
@@ -245,7 +253,8 @@
         {
           "zh": "Neural Networks: SpikeSEE: An energy-efficient dynamic scenes processing framework for retinal prostheses",
           "en": "Neural Networks: SpikeSEE: An energy-efficient dynamic scenes processing framework for retinal prostheses",
-          "url": "https://www.sciencedirect.com/science/article/abs/pii/S0893608023002332"
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S0893608023002332",
+          "year": 2023
         }
       ]
     },
@@ -272,7 +281,8 @@
         {
           "zh": "TBioCAS: An Energy-Efficient Small-Area Configurable Analog Front-End Interface for Diverse Biosignals Recording",
           "en": "TBioCAS: An Energy-Efficient Small-Area Configurable Analog Front-End Interface for Diverse Biosignals Recording",
-          "url": "https://ieeexplore.ieee.org/document/10177203/"
+          "url": "https://ieeexplore.ieee.org/document/10177203/",
+          "year": 2023
         }
       ]
     },
@@ -299,7 +309,8 @@
         {
           "zh": "TCAS-II: An On-Chip Reconfigurable Front-End for Ultra-Low-Power RF Energy Harvesting",
           "en": "TCAS-II: An On-Chip Reconfigurable Front-End for Ultra-Low-Power RF Energy Harvesting",
-          "url": "https://ieeexplore.ieee.org/abstract/document/11010"
+          "url": "https://ieeexplore.ieee.org/document/11010158",
+          "year": 2025
         }
       ]
     },
@@ -326,12 +337,14 @@
         {
           "zh": "TBioCAS: Self-Adaptive Pseudo-Resistors Enabling Millisecond-Level Artifact Recovery and High-Linearity for Neural Recording Front-Ends",
           "en": "TBioCAS: Self-Adaptive Pseudo-Resistors Enabling Millisecond-Level Artifact Recovery and High-Linearity for Neural Recording Front-Ends",
-          "url": "https://ieeexplore.ieee.org/abstract/document/11010"
+          "url": "https://ieeexplore.ieee.org/document/11303122",
+          "year": 2025
         }
       ]
     },
     {
       "image": "images/Heterogeneous processor die.jpg",
+      "designPeriod": {"zh": "博士研究期间（2010–2015）", "en": "During doctoral research (2010–2015)"},
       "category": "neuromorphic",
       "title": {
         "zh": "高速可编程视觉芯片",
@@ -353,17 +366,20 @@
         {
           "zh": "TCSVT: A Heterogeneous Parallel Processor for High-Speed Vision Chip",
           "en": "TCSVT: A Heterogeneous Parallel Processor for High-Speed Vision Chip",
-          "url": "https://ieeexplore.ieee.org/abstract/document/7593227"
+          "url": "https://ieeexplore.ieee.org/abstract/document/7593227",
+          "year": 2018
         },
         {
           "zh": "A High Speed Programmable Vision Chip for Real-Time Object Detection",
           "en": "A High Speed Programmable Vision Chip for Real-Time Object Detection",
-          "url": "http://www.irla.cn/en/article/doi/10.3788/IRLA20190553"
+          "url": "http://www.irla.cn/en/article/doi/10.3788/IRLA20190553",
+          "year": 2020
         }
       ]
     },
     {
       "image": "images/vision_chip.png",
+      "designPeriod": {"zh": "博士研究期间（2010–2015）", "en": "During doctoral research (2010–2015)"},
       "category": "neuromorphic",
       "title": {
         "zh": "融合SOM神经网络的混合可重构千帧视觉芯片",
@@ -385,7 +401,8 @@
         {
           "zh": "JSSC: A 1000 fps Vision Chip Based on a Dynamically Reconfigurable Hybrid Architecture Comprising a PE Array Processor and Self-Organizing Map Neural Network",
           "en": "JSSC: A 1000 fps Vision Chip Based on a Dynamically Reconfigurable Hybrid Architecture Comprising a PE Array Processor and Self-Organizing Map Neural Network",
-          "url": "https://ieeexplore.ieee.org/abstract/document/6853420/"
+          "url": "https://ieeexplore.ieee.org/abstract/document/6853420/",
+          "year": 2014
         }
       ]
     },
