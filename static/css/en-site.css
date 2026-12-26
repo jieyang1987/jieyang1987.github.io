@@ -102,6 +102,16 @@
 .en-event-images .en-image-button { width: 100px; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
 .en-event-images img { height: 72px; object-fit: cover; }
 .en-event-images img[src$="/nantong-bci-2026-talk-2.webp"] { object-position: 50% 15%; }
+/* Desktop activity rows share a minimum height and expand for longer titles. */
+@media (min-width: 761px) {
+  .en-activity { min-height: 84px; padding: 9px 0; align-items: center; }
+  .en-activity time { padding-top: 0; }
+  .en-activity-copy { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .en-activity h3 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .en-activity .en-event-images { flex: none; justify-content: flex-end; max-width: 186px; margin: 0; }
+  .en-activity .en-image-button, .en-activity .activity-photo-pending { width: 88px; height: 64px; }
+  .en-activity .en-event-images img { height: 100%; }
+}
 /* Recruitment categories share the same layout in both languages. */
 .en-join-group { margin-top: 38px; scroll-margin-top: 28px; }
 .en-join-group + .en-join-group { padding-top: 36px; margin-top: 42px; border-top: 1px solid var(--line); }

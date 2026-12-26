@@ -180,15 +180,27 @@
   },
   "demos": [
     {
+      "bvid": "BV17Tsz6MEpo",
+      "titleZh": "第五届南渡江论坛报告：脑机接口语言神经假肢技术",
+      "titleEn": "5th Nandujiang Forum — Talk: Brain–Computer Interfaces for Speech Neuroprostheses",
+      "researchId": "research4"
+    },
+    {
+      "bvid": "BV1L5sr63E9H",
+      "titleZh": "第五届南渡江论坛圆桌讨论：脑机接口技术的发展机遇与挑战",
+      "titleEn": "5th Nandujiang Forum — Panel: Opportunities and Challenges in Brain–Computer Interface Technology",
+      "researchId": "research3"
+    },
+    {
       "bvid": "BV1yuCvBLEvp",
-      "titleZh": "南渡江论坛报告：脑机接口底层技术——从高集成芯片到汉语神经解码",
-      "titleEn": "Talk: BCI core technologies — from highly integrated chips to Mandarin neural decoding",
+      "titleZh": "第四届南渡江论坛报告：脑机接口底层技术——从高集成芯片到汉语神经解码",
+      "titleEn": "4th Nandujiang Forum — Talk: BCI core technologies — from highly integrated chips to Mandarin neural decoding",
       "researchId": "research4"
     },
     {
       "bvid": "BV1yuCvBLEZB",
-      "titleZh": "南渡江论坛圆桌讨论：脑机接口的发展机遇与挑战",
-      "titleEn": "Panel: Opportunities and challenges of brain-computer interfaces",
+      "titleZh": "第四届南渡江论坛圆桌讨论：脑机接口的发展机遇与挑战",
+      "titleEn": "4th Nandujiang Forum — Panel: Opportunities and challenges of brain-computer interfaces",
       "researchId": "research2"
     }
   ],

@@ -165,12 +165,6 @@ html[lang="zh-CN"] {
 .pub-venue-stat { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pub-stats-separator { padding: 0 3px; }
 
-/* Preserve the recently approved compact activity rows. */
-.zh-unified .en-activity { padding: 16px 0; align-items: center; }
-.zh-unified .en-activity > div { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px; min-width: 0; }
-.zh-unified .en-activity h3 { min-width: 0; }
-.zh-unified .en-activity .en-event-images { grid-column: 2; grid-row: 1; margin: 0; max-width: 212px; justify-content: flex-end; }
-.zh-unified .en-activity .en-image-button { flex-shrink: 0; }
 @media (max-width: 980px) {
   .zh-unified .home-video-card { flex-basis: calc((100% - 20px) / 2); }
 }
@@ -187,8 +181,7 @@ html[lang="zh-CN"] {
   .zh-unified .home-activity-title { font-size: 15px; }
   .zh-unified .hero-biography { font-size: 15px; line-height: 1.9; }
   .zh-unified .en-research-top h2, .zh-unified .en-join-card h2, .zh-unified .en-join-card > .en-join-card-title { font-size: 23px; }
-  .zh-unified .en-activity > div { grid-template-columns: 1fr; gap: 10px; }
-  .zh-unified .en-activity .en-event-images { grid-column: 1; grid-row: auto; max-width: none; justify-content: flex-start; }
+  .zh-unified .en-activity .en-image-button { flex-shrink: 0; }
   .zh-unified .pub-results-summary { gap: 6px 18px; }
   .zh-unified .pub-stats-row { grid-template-columns: 32px minmax(0,1fr); gap: 8px; }
   .zh-unified .pub-stats-row + .pub-stats-row { margin-top: 6px; }
