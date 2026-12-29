@@ -386,17 +386,33 @@
     if (!target) return;
     const seen = new Set();
     const videos = (Array.isArray(profile.demos) ? profile.demos : []).filter(video => {
-      if (!video || video.enabled === false || !/^BV[0-9A-Za-z]+$/.test(video.bvid) || seen.has(video.bvid)) return false;
-      seen.add(video.bvid);
+      if (!video || video.enabled === false) return false;
+      if (video.wechatUrl) {
+        if (!/^https:\/\/mp\.weixin\.qq\.com\/s\/[\w-]+$/.test(video.wechatUrl) ||
+            !/^images\/[\w-]+\.webp$/.test(video.poster)) return false;
+      } else if (!/^BV[0-9A-Za-z]+$/.test(video.bvid)) return false;
+      const key = video.wechatUrl || video.bvid;
+      if (seen.has(key)) return false;
+      seen.add(key);
       return true;
     });
     target.innerHTML = videos.length ? videos.map(video => {
       const title = plainText(video.titleZh) || '报告视频';
-      const player = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(video.bvid) + '&page=1&autoplay=0&danmaku=0';
+      const url = escapeHTML(video.wechatUrl || 'https://www.bilibili.com/video/' + video.bvid + '/');
+      const action = video.wechatUrl ? '在微信原文观看 ↗' : '在 B 站观看 ↗';
+      let media;
+      if (video.wechatUrl) {
+        media = '<a class="home-video-replay" href="' + url + '" target="_blank" rel="noopener" aria-label="在微信原文观看：' + escapeHTML(title) + '">' +
+          '<img src="' + escapeHTML(video.poster) + '" alt="" width="1280" height="720" loading="lazy">' +
+          '<span class="home-replay-strip"><span>微信回放 ↗</span><span>' + escapeHTML(video.date) + '</span><span>' + escapeHTML(video.duration) + '</span></span></a>';
+      } else {
+        const player = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(video.bvid) + '&page=1&autoplay=0&danmaku=0';
+        media = '<iframe src="' + escapeHTML(player) + '" title="' + escapeHTML(title) + '" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>';
+      }
       const related = /^research\d+$/.test(video.researchId || '')
         ? '<a href="' + escapeHTML(safeHref('research.html#' + video.researchId)) + '">相关研究 ↗</a>' : '';
-      return '<article class="home-video-card"><div class="home-video-player"><iframe src="' + escapeHTML(player) + '" title="' + escapeHTML(title) + '" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>' +
-        '<div class="home-video-copy"><h4>' + escapeHTML(title) + '</h4><div class="home-video-links"><a href="https://www.bilibili.com/video/' + escapeHTML(video.bvid) + '/" target="_blank" rel="noopener">在 B 站观看 ↗</a>' + related + '</div></div></article>';
+      return '<article class="home-video-card"><div class="home-video-player">' + media + '</div>' +
+        '<div class="home-video-copy"><h4>' + escapeHTML(title) + '</h4><div class="home-video-links"><a href="' + url + '" target="_blank" rel="noopener">' + action + '</a>' + related + '</div></div></article>';
     }).join('') : '<p class="home-media-status">暂无报告视频，后续将陆续更新。</p>';
   }
 

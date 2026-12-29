@@ -176,7 +176,12 @@ check(homeHtml.indexOf('id="demo-list"')<homeHtml.indexOf('id="recent-activity-l
 check(homeHtml.includes('href="coverage.html"')&&homeHtml.includes('id="recent-activity-status"'),'Recent activities retain source-page access and a status message');
 check(!read('static/js/en-home.js').includes("document.getElementById('demos').hidden"),'Missing videos cannot hide recent activities');
 for(const video of profile.demos||[]){
- check(/^BV[0-9A-Za-z]+$/.test(video.bvid),'Configured Bilibili video ID');
+ if(video.wechatUrl){
+  check(/^https:\/\/mp\.weixin\.qq\.com\/s\/[\w-]+$/.test(video.wechatUrl)&&!video.bvid,'Valid WeChat article');
+  check(/^images\/[\w-]+\.webp$/.test(video.poster),'Local WeChat replay cover');
+  localLink(video.poster,'index.html');
+  check(homeHtml.includes('href="'+video.wechatUrl+'"'),'WeChat replay accessible without JavaScript');
+ }else check(/^BV[0-9A-Za-z]+$/.test(video.bvid),'Configured Bilibili video ID');
  if(video.researchId)check(json('data/research.json').directions.some(direction=>direction.id===video.researchId),'Video related-research anchor exists');
 }
 for(const book of profile.teaching.books||[]){localLink(book.linkZh,'index.html');localLink(book.image,'index.html');}

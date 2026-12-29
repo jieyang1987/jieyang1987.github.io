@@ -192,6 +192,15 @@
       "researchId": "research3"
     },
     {
+      "wechatUrl": "https://mp.weixin.qq.com/s/O-NtQyDt-uvfYm_P6A6SSg",
+      "poster": "images/bci-community-2025.webp",
+      "date": "2025.11.23",
+      "duration": "54:57",
+      "titleZh": "脑机接口社区公开报告：语言神经假肢——从高通量芯片到汉语神经解码",
+      "titleEn": "BCI Community Talk: Speech Neuroprostheses — From High-Throughput Chips to Mandarin Neural Decoding",
+      "researchId": "research4"
+    },
+    {
       "bvid": "BV1yuCvBLEvp",
       "titleZh": "第四届南渡江论坛报告：脑机接口底层技术——从高集成芯片到汉语神经解码",
       "titleEn": "4th Nandujiang Forum — Talk: BCI core technologies — from highly integrated chips to Mandarin neural decoding",

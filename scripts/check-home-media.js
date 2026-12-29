@@ -47,7 +47,12 @@ async function main() {
   api.renderVideoCards(profile);
   const eligible = profile.demos.filter(video => video.enabled !== false && /^BV[0-9A-Za-z]+$/.test(video.bvid));
   const frames = [...videos.innerHTML.matchAll(/<iframe\b[^>]*>/g)].map(match => match[0]);
-  check(frames.length === new Set(eligible.map(video=>video.bvid)).size, 'All configured videos render as cards');
+  check(frames.length === new Set(eligible.map(video=>video.bvid)).size, 'Only Bilibili videos render as players');
+  for (const replay of profile.demos.filter(v=>v.enabled!==false && v.wechatUrl)) {
+    const card = videos.innerHTML.split('</article>').find(part=>part.includes(escape(replay.wechatUrl)));
+    check(card && !card.includes('<iframe') && card.includes('src="'+replay.poster+'"'), 'WeChat links use a local poster instead of an embedded player');
+    check(card.includes(replay.date) && card.includes(replay.duration) && card.includes('在微信原文观看'), 'Replay identifies the source and duration');
+  }
   for (const frame of frames) {
     check(frame.includes('loading="lazy"'), 'Video player loads lazily');
     check(frame.includes('autoplay=0') && !frame.includes('autoplay=1'), 'No automatic video playback');
@@ -68,6 +73,9 @@ async function main() {
   api.renderVideoCards({demos:[{bvid:'BVSAFETEST00',titleZh:'<img src=x onerror=alert(1)>" onclick="bad',researchId:'../../bad'}]});
   check(!videos.innerHTML.includes('<img src=x')&&!videos.innerHTML.includes('onclick="bad'), 'Video titles cannot inject markup');
   check(!videos.innerHTML.includes('相关研究'), 'Invalid research anchors are omitted');
+  const replay = {wechatUrl:'https://mp.weixin.qq.com/s/abc-123',poster:'images/talk.webp',titleZh:'报告',duration:'54:57',date:'2025.11.23'};
+  api.renderVideoCards({demos:[replay,replay,{...replay,wechatUrl:'https://mp.weixin.qq.com.example/s/test'},{...replay,wechatUrl:replay.wechatUrl+'a',poster:'../private.webp'}]});
+  check((videos.innerHTML.match(/class="home-video-replay"/g)||[]).length===1 && !videos.innerHTML.includes('private.webp') && !videos.innerHTML.includes('.example'), 'Skip duplicate and unsafe replay cards');
   api.renderVideoCards({demos:[]});
   check(!videos.innerHTML.includes('<iframe')&&videos.innerHTML.includes('暂无报告视频'), 'Empty video state is explicit');
 
