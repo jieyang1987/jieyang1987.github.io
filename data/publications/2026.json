@@ -174,6 +174,40 @@
       "year": 2026,
       "items": [
         {
+          "authors": "X. Liu, H. Wu, J. Chen, W. Zou, H. Ali, <strong>J. Yang</strong>, M. Sawan",
+          "title": "A 21.6-nW I<sub>bias</sub>-Independent Voltage Reference with Both Process and Temperature Compensation for Battery-Free Biomedical Nodes",
+          "venue": "2026 IEEE Biomedical Circuits and Systems Conference (BioCAS)",
+          "venueHighlight": false,
+          "url": "https://ieeexplore.ieee.org/document/11835723",
+          "doi": "10.1109/biocas72595.2026.11835723",
+          "topics": [
+            "bci"
+          ]
+        },
+        {
+          "authors": "Y. Han, J. Chen, Y. Mao, H. Wu, <strong>J. Yang</strong>, M. Sawan",
+          "title": "A 6/9-bit Event-driven Discrete-Time LC ADC with Adaptive Resolution for Neural Recording Applications",
+          "venue": "2026 IEEE Biomedical Circuits and Systems Conference (BioCAS)",
+          "venueHighlight": false,
+          "url": "https://ieeexplore.ieee.org/document/11835727",
+          "doi": "10.1109/biocas72595.2026.11835727",
+          "topics": [
+            "bci"
+          ]
+        },
+        {
+          "authors": "Y. Fu, P. Xu, S. Qi, <strong>J. Yang</strong>, M. Sawan",
+          "title": "Real-time Speech Detection from sEEG with a Subcortical-Cortical Dual-stream Architecture",
+          "venue": "2026 IEEE Biomedical Circuits and Systems Conference (BioCAS)",
+          "venueHighlight": false,
+          "url": "https://ieeexplore.ieee.org/document/11835421",
+          "doi": "10.1109/biocas72595.2026.11835421",
+          "topics": [
+            "bci",
+            "decoding"
+          ]
+        },
+        {
           "authors": "W. Zou, H. Wu, X. Liu, J. Chen, Y. Ye, <strong>J. Yang</strong><sup>*</sup>, M. Sawan<sup>*</sup>",
           "title": "A Duty-Cycled PLL Architecture for a Low-Power IR-UWB Transmitter in Neural Implants",
           "venue": "2026 24nd IEEE Interregional NEWCAS Conference (NEWCAS)",

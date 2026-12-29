@@ -297,7 +297,7 @@
       }
     }
     function paperHTML(p) {
-      return `<li class="en-publication"><h4>${external(p.url,esc(text(p.title)))}</h4><p class="en-pub-authors">${rich(p.authors)}</p><p class="en-pub-venue">${rich(p.venue)}</p><div class="en-pub-links">${p.url?external(p.url,t('Publisher ↗','出版链接 ↗')):''}${p.pdf?external(p.pdf,'PDF ↗'):''}${p.abstract?`<button type="button" class="en-text-button" data-abstract="${p.key}" aria-label="${t('Read abstract: ','阅读摘要：')}${esc(text(p.title))}">${t('Abstract','摘要')}</button>`:''}${p.award?`<span class="en-award">${esc(text(p.award[lang]||p.award))}</span>`:''}</div></li>`;
+      return `<li class="en-publication"><h4>${external(p.url,rich(p.title))}</h4><p class="en-pub-authors">${rich(p.authors)}</p><p class="en-pub-venue">${rich(p.venue)}</p><div class="en-pub-links">${p.url?external(p.url,t('Publisher ↗','出版链接 ↗')):''}${p.pdf?external(p.pdf,'PDF ↗'):''}${p.abstract?`<button type="button" class="en-text-button" data-abstract="${p.key}" aria-label="${t('Read abstract: ','阅读摘要：')}${esc(text(p.title))}">${t('Abstract','摘要')}</button>`:''}${p.award?`<span class="en-award">${esc(text(p.award[lang]||p.award))}</span>`:''}</div></li>`;
     }
     function draw() {
       const selected=linkedPaper?[linkedPaper]:papers;
